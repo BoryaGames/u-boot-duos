@@ -621,7 +621,10 @@ config S5P
 
 choice
 	prompt "Target select"
-	default TARGET_HIKEY
+	default TARGET_CVITEK_ARM
+
+config TARGET_CVITEK_ARM
+	prompt "Cvitek target for ARM"
 
 config ARCH_AIROHA
 	bool "Airoha SoCs"
@@ -2416,7 +2419,6 @@ source "arch/arm/mach-zynqmp-r5/Kconfig"
 source "arch/arm/cpu/armv7/Kconfig"
 
 source "arch/arm/cpu/armv8/Kconfig"
-
 source "arch/arm/mach-imx/Kconfig"
 
 source "arch/arm/mach-nexell/Kconfig"

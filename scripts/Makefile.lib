@@ -262,7 +262,8 @@ dtc_cpp_flags  = -Wp,-MD,$(depfile).pre.tmp -nostdinc                    \
 		 -I$(srctree)/include                                    \
 		 $(upstream_dtsi_include)                                \
 		 -D__ASSEMBLY__                                          \
-		 -undef -D__DTS__
+		 -undef -D__DTS__                                        \
+		 -D__UBOOT__
 
 ifdef CONFIG_OBJTOOL
 

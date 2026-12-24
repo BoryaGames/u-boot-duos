@@ -229,6 +229,22 @@ ulong spl_get_image_text_base(void)
 __weak void spl_board_prepare_for_linux(void)
 {
 	/* Nothing to do! */
+	cleanup_before_linux();
+}
+
+__weak void __noreturn jump_to_image_linux(struct spl_image_info *spl_image)
+{
+	typedef void (*image_entry_arg_t)(ulong, void *) __attribute__ ((noreturn));
+	image_entry_arg_t image_entry = (image_entry_arg_t)spl_image->entry_point;
+	// Save kernel start time
+	board_save_time_record(TIME_RECORDS_FIELD_KERNEL_START);
+#if CONFIG_IS_ENABLED(LOAD_FIT) || CONFIG_IS_ENABLED(LOAD_FIT_FULL)
+	debug("flags=%d, entry_point=0x%lx, fdt_addr=0x%p\n",
+		spl_image->flags, spl_image->entry_point, spl_image->fdt_addr);
+	image_entry(0, spl_image->fdt_addr);
+#else
+	image_entry(spl_image->flags,  0);
+#endif
 }
 
 __weak void spl_board_prepare_for_optee(void *fdt)

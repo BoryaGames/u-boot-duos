@@ -163,6 +163,28 @@ static int do_spi_flash_probe(int argc, char *const argv[])
 	return 0;
 }
 
+static int do_spi_flash_getinfo(int argc, char *const argv[])
+{
+	struct spi_flash *addr;
+	char *endp;
+
+	if (argc != 2)
+			return -1;
+	addr = (struct spi_flash *)hextoul(argv[1], &endp);
+	if (*argv[1] == 0 || *endp != 0) {
+			printf("get info error\n");
+			return -1;
+	}
+
+	if (flash == NULL) {
+			printf("get info error, please execute `sf probe`\n");
+			return -1;
+	}
+	memcpy(addr, flash, sizeof(struct spi_flash));
+
+	return 0;
+}
+
 /**
  * Write a block of data to SPI flash, first checking if it is different from
  * what is already there.

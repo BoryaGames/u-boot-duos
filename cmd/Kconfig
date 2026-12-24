@@ -1640,6 +1640,11 @@ config CMD_NAND_TORTURE
 	help
 	  NAND torture support.
 
+config CMD_REPAIR_NAND
+	bool "nand repair"
+	help
+	  Scan the entire nand flash to mark all bad blocks.
+
 config CMD_NAND_WATCH
 	bool "nand watch"
 	help

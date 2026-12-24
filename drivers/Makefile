@@ -45,6 +45,7 @@ obj-$(CONFIG_$(PHASE_)TPM) += tpm/
 obj-$(CONFIG_$(PHASE_)NVME) += nvme/
 obj-$(CONFIG_XEN) += xen/
 obj-$(CONFIG_$(PHASE_)FPGA) += fpga/
+obj-$(CONFIG_CMD_CVI_JPEG) += jpeg/
 obj-$(CONFIG_$(PHASE_)VIDEO) += video/
 
 obj-y += bus/
@@ -85,6 +86,8 @@ ifdef CONFIG_TPL_BUILD
 obj-$(CONFIG_TPL_MPC8XXX_INIT_DDR) += ddr/fsl/
 
 endif
+
+obj-y += cvi_sound/
 
 ifeq ($(CONFIG_XPL_BUILD)$(CONFIG_TPL_BUILD),)
 

@@ -176,6 +176,8 @@ void lmb_dump_all_force(void);
 
 void lmb_arch_add_memory(void);
 
+void arch_lmb_reserve_generic(struct lmb *lmb, ulong sp, ulong end, ulong align);
+
 struct lmb *lmb_get(void);
 int lmb_push(struct lmb *store);
 void lmb_pop(struct lmb *store);

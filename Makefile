@@ -523,6 +523,7 @@ USERINCLUDE    := \
 UBOOTINCLUDE    := \
 	-Iinclude \
 	$(if $(building_out_of_srctree), -I$(srctree)/include) \
+	$(if $(CONFIG_TARGET_CVITEK), -I$(srctree)/include/cvitek) \
 	$(if $(CONFIG_$(XPL_)MBEDTLS_LIB), \
 		"-DMBEDTLS_CONFIG_FILE=\"mbedtls_def_config.h\"" \
 		-I$(srctree)/lib/mbedtls \
@@ -540,7 +541,6 @@ UBOOTINCLUDE    := \
 	$(if $(CONFIG_NET_LWIP), -I$(srctree)/lib/lwip/lwip/src/include \
 		-I$(srctree)/lib/lwip/u-boot)
 
-
 KBUILD_AFLAGS   := -D__ASSEMBLY__ -fno-PIE
 KBUILD_CFLAGS   := -Wall -Werror=strict-prototypes -Wno-trigraphs \
 		   -fno-strict-aliasing -fno-common -fshort-wchar -fno-PIE \
@@ -557,6 +557,12 @@ KBUILD_CFLAGS_MODULE  := -DMODULE
 KBUILD_LDFLAGS_MODULE := -T $(srctree)/scripts/module-common.lds
 KBUILD_LDFLAGS :=
 GCC_PLUGINS_CFLAGS :=
+
+ifdef CONFIG_ENABLE_RTT_UPDATE
+KBUILD_CFLAGS += -DCONFIG_ENABLE_RTT_UPDATE
+endif
+
+include cvitek.mk
 
 export ARCH SRCARCH CONFIG_SHELL BASH HOSTCC KBUILD_HOSTCFLAGS CROSS_COMPILE AS LD CC
 export CPP AR NM STRIP OBJCOPY OBJDUMP KBUILD_HOSTLDFLAGS KBUILD_HOSTLDLIBS
@@ -1057,6 +1063,7 @@ KBUILD_HOSTCFLAGS += $(if $(CONFIG_TOOLS_DEBUG),-g)
 UBOOTINCLUDE    := \
 	-Iinclude \
 	$(if $(building_out_of_srctree), -I$(srctree)/include) \
+	$(if $(CONFIG_TARGET_CVITEK), -I$(srctree)/include/cvitek) \
 	$(if $(CONFIG_$(XPL_)MBEDTLS_LIB), \
 		"-DMBEDTLS_CONFIG_FILE=\"mbedtls_def_config.h\"" \
 		-I$(srctree)/lib/mbedtls \

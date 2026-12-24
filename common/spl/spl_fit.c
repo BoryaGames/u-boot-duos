@@ -547,6 +547,7 @@ static int spl_fit_append_fdt(struct spl_image_info *spl_image,
 	if (ret < 0)
 		return ret;
 
+	spl_image_setup_libfdt(image_info, ctx);
 	return ret;
 }
 

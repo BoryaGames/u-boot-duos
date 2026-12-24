@@ -134,7 +134,7 @@ int board_fix_fdt(void *fdt)
 
 int arch_fixup_fdt(void *blob)
 {
-	int err;
+	int err = 0;
 #ifdef CONFIG_EFI_LOADER
 	u32 size;
 	int chosen_offset;
@@ -160,10 +160,11 @@ int arch_fixup_fdt(void *blob)
 		return log_msg_ret("could not set boot-hartid", err);
 #endif
 
+#ifndef CONFIG_SPL_BUILD
 	/* Copy the reserved-memory node to the DT used by OS */
 	err = riscv_fdt_copy_resv_mem_node(gd->fdt_blob, blob);
 	if (err < 0)
 		return err;
-
-	return 0;
+#endif
+	return err;
 }

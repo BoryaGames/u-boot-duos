@@ -33,7 +33,8 @@ endif
 ifneq ($(EXT_DTB),)
 DTB := $(EXT_DTB)
 else
-DTB := $(dt_dir)/$(DEVICE_TREE).dtb
+#DTB := $(dt_dir)/$(DEVICE_TREE).dtb
+DTB := $(dt_dir)/$(CHIP)_$(CVIBOARD).dtb
 endif
 
 $(obj)/dt-$(SPL_NAME).dtb: dts/dt.dtb $(objtree)/tools/fdtgrep FORCE

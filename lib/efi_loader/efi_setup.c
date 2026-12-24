@@ -393,6 +393,7 @@ efi_status_t efi_init_obj_list(void)
 out:
 	efi_obj_list_initialized = ret;
 	if (ret != EFI_SUCCESS)
-		log_err("Cannot initialize UEFI sub-system\n");
+		log_err("Error: Cannot initialize UEFI sub-system, r = %lu\n",
+			ret & ~EFI_ERROR_MASK);
 	return ret;
 }

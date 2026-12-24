@@ -659,9 +659,6 @@ static void initcall_run_r(void)
 	INITCALL(serial_initialize);
 	INITCALL(initr_announce);
 	INITCALL(dm_announce);
-#if CONFIG_IS_ENABLED(WDT)
-	INITCALL(initr_watchdog);
-#endif
 	WATCHDOG_RESET();
 	INITCALL(arch_initr_trap);
 #if CONFIG_IS_ENABLED(BOARD_EARLY_INIT_R)
@@ -681,6 +678,9 @@ static void initcall_run_r(void)
 #endif
 #if CONFIG_IS_ENABLED(ARCH_EARLY_INIT_R)
 	INITCALL(arch_early_init_r);
+#endif
+#if CONFIG_IS_ENABLED(WDT)
+	INITCALL(initr_watchdog);
 #endif
 	INITCALL(power_init_board);
 #if CONFIG_IS_ENABLED(MTD_NOR_FLASH)

@@ -1,5 +1,5 @@
 config SUPPORT_SPL
-	bool
+	bool "SUPPORT_SPL"
 
 config SUPPORT_TPL
 	bool
@@ -27,13 +27,14 @@ config SPL_FRAMEWORK
 	  supports MMC, NAND and YMODEM and other methods loading of U-Boot
 	  and the Linux Kernel.  If unsure, say Y.
 
+# Don't use here, use the value from memmap.py
 config SPL_SIZE_LIMIT
-	hex "Maximum size of SPL image"
+#	hex "Maximum size of SPL image"
 	default 0x11000 if ARCH_MX6 && !MX6_OCRAM_256KB
 	default 0x31000 if ARCH_MX6 && MX6_OCRAM_256KB
 	default 0x30000 if ARCH_MVEBU && ARMADA_32BIT
 	default 0xb000 if ARCH_MESON && MESON_GX
-	default 0x0
+#	default 0x0
 	help
 	  Specifies the maximum length of the U-Boot SPL image.
 	  If this value is zero, it is ignored.
@@ -259,8 +260,9 @@ config SPL_LDSCRIPT
 	  U-Boot stage.	 Set this to the path of the linker-script to
 	  be used for SPL.
 
+# Don't use here, use the value from memmap.py
 config SPL_TEXT_BASE
-	hex "SPL Text Base"
+#	hex "SPL Text Base"
 	default 0x40200000 if OMAP34XX
 	default 0x402F4000 if AM43XX
 	default 0x402F0400 if AM33XX
@@ -275,7 +277,7 @@ config SPL_TEXT_BASE
 	default 0x00060 if ARCH_SUNXI
 	default 0xfffc0000 if ARCH_ZYNQMP
 	default 0x20080000 if ARCH_SC5XX
-	default 0x0
+#	default 0x0
 	help
 	  The address in memory that SPL will be running from.
 
@@ -1261,9 +1263,9 @@ config SYS_NAND_SPL_KERNEL_OFFS
 	hex "Address in memory to load the OS file for Falcon mode to"
 	depends on SPL_OS_BOOT && SPL_NAND_SUPPORT
 
+# Don't use here, use the value from memmap.py
 config SYS_OS_BASE
-	hex "addr, where OS is found"
-	depends on SPL_OS_BOOT && SPL_NOR_SUPPORT
+	default 0x10100000 if SPL_NOR_SUPPORT
 	help
 	  Specify the address, where the OS image is found, which
 	  gets booted.

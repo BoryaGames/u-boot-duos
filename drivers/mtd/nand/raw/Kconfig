@@ -807,6 +807,12 @@ config SPL_NAND_SIMPLE
 	  Support for NAND boot using simple NAND drivers that
 	  expose the cmd_ctrl() interface.
 
+config SPL_RISCV
+	bool "Enable RISCV in SPL"
+	depends on RISCV
+	help
+	  This configuration is used to control the RISC-V related processes in SPL.
+
 config SYS_NAND_HW_ECC_OOBFIRST
 	bool "In SPL, read the OOB first and then the data from NAND"
 	depends on SPL_NAND_SIMPLE

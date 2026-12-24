@@ -547,8 +547,8 @@ static int reserve_noncached(void)
 		MMU_SECTION_SIZE;
 	gd->start_addr_sp -= ALIGN(CONFIG_SYS_NONCACHED_MEMORY,
 				   MMU_SECTION_SIZE);
-	debug("Reserving %dM for noncached_alloc() at: %08lx\n",
-	      CONFIG_SYS_NONCACHED_MEMORY >> 20, gd->start_addr_sp);
+	debug("Reserving %lldM for noncached_alloc() at: %08lx\n",
+	      (long long)(CONFIG_SYS_NONCACHED_MEMORY >> 20), gd->start_addr_sp);
 
 	return 0;
 }

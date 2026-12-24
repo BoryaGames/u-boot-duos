@@ -40,6 +40,18 @@ const char default_environment[] = {
 #ifdef	CONFIG_BOOTCOMMAND
 	"bootcmd="	CONFIG_BOOTCOMMAND		"\0"
 #endif
+#ifdef	CONFIG_NANDBOOTCOMMAND
+	"nandboot="	CONFIG_NANDBOOTCOMMAND		"\0"
+#endif
+#ifdef	CONFIG_EMMCBOOTCOMMAND
+	"emmcboot="	CONFIG_EMMCBOOTCOMMAND		"\0"
+#endif
+#ifdef	CONFIG_NORBOOTCOMMAND
+	"norboot="	CONFIG_NORBOOTCOMMAND		"\0"
+#endif
+#ifdef CONFIG_BOOTLOGO
+	"showlogo="	SHOWLOGOCOMMAND			"\0"
+#endif
 #if defined(CONFIG_BOOTDELAY)
 	"bootdelay="	__stringify(CONFIG_BOOTDELAY)	"\0"
 #endif

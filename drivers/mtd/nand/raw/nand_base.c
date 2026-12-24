@@ -44,8 +44,11 @@
 #ifdef CONFIG_MTD_PARTITIONS
 #include <linux/mtd/partitions.h>
 #endif
+#include <malloc.h>
 #include <asm/io.h>
 #include <linux/errno.h>
+#include "cvsnfc.h"
+#include "cvsnfc_common.h"
 
 /* Define default oob placement schemes for large and small page devices */
 #ifndef CONFIG_SYS_NAND_DRIVER_ECC_LAYOUT
@@ -1120,35 +1123,6 @@ int nand_read_page_op(struct nand_chip *chip, unsigned int page,
 	return 0;
 }
 EXPORT_SYMBOL_GPL(nand_read_page_op);
-
-/**
- * nand_read_param_page_op - Do a READ PARAMETER PAGE operation
- * @chip: The NAND chip
- * @page: parameter page to read
- * @buf: buffer used to store the data
- * @len: length of the buffer
- *
- * This function issues a READ PARAMETER PAGE operation.
- * This function does not select/unselect the CS line.
- *
- * Returns 0 on success, a negative error code otherwise.
- */
-static int nand_read_param_page_op(struct nand_chip *chip, u8 page, void *buf,
-				   unsigned int len)
-{
-	struct mtd_info *mtd = nand_to_mtd(chip);
-	unsigned int i;
-	u8 *p = buf;
-
-	if (len && !buf)
-		return -EINVAL;
-
-	chip->cmdfunc(mtd, NAND_CMD_PARAM, page, -1);
-	for (i = 0; i < len; i++)
-		p[i] = chip->read_byte(mtd);
-
-	return 0;
-}
 
 /**
  * nand_change_read_column_op - Do a CHANGE READ COLUMN operation
@@ -2320,7 +2294,7 @@ static int nand_do_read_ops(struct mtd_info *mtd, loff_t from,
 	int ret = 0;
 	uint32_t readlen = ops->len;
 	uint32_t oobreadlen = ops->ooblen;
-	uint32_t max_oobsize = mtd_oobavail(mtd, ops);
+	int len;
 
 	uint8_t *bufpoi, *oob, *buf;
 	int use_bufpoi;
@@ -2409,14 +2383,11 @@ read_retry:
 				memcpy(buf, chip->buffers->databuf + col, bytes);
 			}
 
-			if (unlikely(oob)) {
-				int toread = min(oobreadlen, max_oobsize);
-
-				if (toread) {
-					oob = nand_transfer_oob(chip,
-						oob, ops, toread);
-					oobreadlen -= toread;
-				}
+			/* Transfer OOB data in MTD_OPS_RAW mode */
+			if (oob && ops->mode == MTD_OPS_RAW) {
+				len = min(mtd->oobsize, oobreadlen);
+				oob = nand_transfer_oob(chip, oob, ops, len);
+				oobreadlen -= len;
 			}
 
 			if (chip->options & NAND_NEED_READRDY) {
@@ -2780,9 +2751,9 @@ static int nand_read_oob(struct mtd_info *mtd, loff_t from,
 	}
 
 	if (!ops->datbuf)
-		ret = nand_do_read_oob(mtd, from, ops);
+		ret = nand_do_read_oob(mtd, from, ops); // read oob only
 	else
-		ret = nand_do_read_ops(mtd, from, ops);
+		ret = nand_do_read_ops(mtd, from, ops); // read both data & oob
 
 out:
 	nand_release_device(mtd);
@@ -4630,6 +4601,10 @@ int nand_scan_ident(struct mtd_info *mtd, int maxchips,
 		chip->select_chip(mtd, -1);
 	}
 
+#ifndef CONFIG_SPL_BUILD
+	check_and_update_fip_bin();
+#endif
+
 #ifdef DEBUG
 	if (i > 1)
 		pr_info("%d chips detected\n", i);
@@ -4956,6 +4931,7 @@ int nand_scan_tail(struct mtd_info *mtd)
 	 * If no default placement scheme is given, select an appropriate one.
 	 */
 	if (!ecc->layout && (ecc->mode != NAND_ECC_SOFT_BCH)) {
+		printf("mtd->oobsize %d\n", mtd->oobsize);
 		switch (mtd->oobsize) {
 #ifndef CONFIG_SYS_NAND_DRIVER_ECC_LAYOUT
 		case 8:
@@ -4968,6 +4944,7 @@ int nand_scan_tail(struct mtd_info *mtd)
 			ecc->layout = &nand_oob_64;
 			break;
 		case 128:
+		case 256:
 			ecc->layout = &nand_oob_128;
 			break;
 #endif
